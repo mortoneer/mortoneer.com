@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GaryESP: ESP32 helpers from Bikini Bottom</title>
+  <meta name="description" content="GaryESP is an Arduino and PlatformIO library for ESP32: ESP-NOW messaging, routing, buttons, timers, state machines, DMX and more.">
+  <meta property="og:title" content="GaryESP: ESP32 helpers from Bikini Bottom">
+  <meta property="og:description" content="ESP-NOW messaging, routing, buttons, timers, state machines and DMX for ESP32. Gary says one word.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%8C%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#">🐌 GaryESP</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#modules">Modules</a>
+      <a href="#examples">Examples</a>
+      <a href="#install">Install</a>
+      <a class="btn small" href="https://github.com/mortoneer/GaryESP">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">ESP32 library for Arduino and PlatformIO</p>
+      <h1>Meow.</h1>
+      <p class="lead">ESP32 helpers from Bikini Bottom. Messaging between boards, buttons, timers, state machines and DMX, without the hand-rolled glue code in every project.</p>
+      <div class="cta">
+        <a class="btn" href="#install">Get started</a>
+        <a class="btn ghost" href="https://github.com/mortoneer/GaryESP">View on GitHub</a>
+      </div>
+      <pre class="code"><code><span class="c">#include</span> &lt;Gary.h&gt;
+
+GaryComm comm;
+
+<span class="k">void</span> setup() {
+  GaryShell::begin(<span class="s">"OnAirSign"</span>);
+  comm.begin(<span class="s">"OnAirSign"</span>, <span class="s">"On Air Sign"</span>);   <span class="m">// ESP-NOW, no router needed</span>
+  comm.addPeer(<span class="s">"hub"</span>, <span class="s">"aa:bb:cc:00:00:01"</span>);
+
+  comm.router().on(<span class="s">"ON_AIR_SIGN"</span>, <span class="s">"ON"</span>, [](<span class="k">const</span> GaryMessage&amp;, <span class="k">const</span> GaryMac&amp;) {
+    <span class="m">// light up</span>
+  });
+  comm.meow(<span class="s">"hub"</span>, <span class="s">"HEARTBEAT"</span>, <span class="s">"on-air"</span>, <span class="s">"IDLE"</span>);
+}
+
+<span class="k">void</span> loop() { comm.loop(); }   <span class="m">// handlers run here</span></code></pre>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Why Gary</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>No router needed</h3>
+          <p>Boards talk over ESP-NOW. Peers have names, sends retry, and the channel drift fix is built in.</p>
+        </article>
+        <article class="card">
+          <h3>One message format</h3>
+          <p><code>TYPE|COMMAND|DATA</code>, parsed and built for you. Oversized messages are refused, not truncated.</p>
+        </article>
+        <article class="card">
+          <h3>Safe handlers</h3>
+          <p>Packets are queued and your handlers run in <code>loop()</code>, so <code>Serial</code>, <code>FastLED.show()</code> and <code>delay()</code> are safe to call.</p>
+        </article>
+        <article class="card">
+          <h3>Wear-safe settings</h3>
+          <p><code>GaryPineapple</code> stores typed settings in NVS and only writes when the value changes.</p>
+        </article>
+        <article class="card">
+          <h3>Tested natively</h3>
+          <p>Unit tests run on your computer with <code>make test</code>. Every example is compiled for esp32dev and esp32-c3.</p>
+        </article>
+        <article class="card">
+          <h3>MIT licensed</h3>
+          <p>Free for any project. Optional modules keep FastLED and ESPAsyncWebServer out of your build unless you ask for them.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="modules" class="section alt">
+      <h2>What is in the shell</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>GaryComm</td><td>ESP-NOW transport: peers by name, retries, receive queue</td></tr>
+            <tr><td>GaryMessage</td><td><code>TYPE|COMMAND|DATA</code> parse and build</td></tr>
+            <tr><td>GaryRouter</td><td><code>on("TYPE", "COMMAND", handler)</code>, case-insensitive, per-route throttle</td></tr>
+            <tr><td>GaryTown</td><td>Named peer directory, last-seen, persistence</td></tr>
+            <tr><td>GaryTrail</td><td>Heartbeat with fast and slow intervals</td></tr>
+            <tr><td>GaryTimers</td><td>Every, throttle, debounce, settle, one-shot</td></tr>
+            <tr><td>GaryButton</td><td>Debounced button, long press, layered banks, matrix keypad</td></tr>
+            <tr><td>GaryFootstep</td><td>Adaptive-baseline step detector for pressure sensors</td></tr>
+            <tr><td>GaryBlink</td><td>Non-blocking status LED that knows its polarity</td></tr>
+            <tr><td>GaryMood</td><td>Named state machine with enter, update and exit</td></tr>
+            <tr><td>GaryDmx</td><td>Channel to trigger, level or range, frame diffing, rate limiting</td></tr>
+            <tr><td>GaryPineapple</td><td>Typed NVS settings that only write on change</td></tr>
+            <tr><td>GaryConsole</td><td>Serial command console with <code>help</code></td></tr>
+            <tr><td>GaryRelay</td><td>Serial to ESP-NOW bridges</td></tr>
+            <tr><td>GaryShell / GaryLog</td><td>Boot banner, MAC, reset reason, leveled logging</td></tr>
+            <tr><td>GaryJellyfish <span class="tag">optional</span></td><td>LED segments and effects (needs FastLED)</td></tr>
+            <tr><td>GaryBubbleBus <span class="tag">optional</span></td><td>HTTP to ESP-NOW bridge with token and CORS (needs ESPAsyncWebServer)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="examples" class="section">
+      <h2>Real projects, small examples</h2>
+      <div class="grid">
+        <article class="card"><h3>HelloBikiniBottom</h3><p>Two boards meowing at each other.</p></article>
+        <article class="card"><h3>OnAirSign</h3><p>Router, settings and LED segments.</p></article>
+        <article class="card"><h3>ButtonPanel</h3><p>Layered buttons and peers by name.</p></article>
+        <article class="card"><h3>FootstepTrigger</h3><p>Step detection and a serial console.</p></article>
+        <article class="card"><h3>KarenMoods</h3><p>State machine driving LED effects.</p></article>
+        <article class="card"><h3>DmxReceiver</h3><p>Map DMX channels to actions.</p></article>
+        <article class="card"><h3>BubbleMachine</h3><p>Heartbeats and router chaining.</p></article>
+        <article class="card"><h3>SerialBridge</h3><p>Relay serial to ESP-NOW.</p></article>
+        <article class="card"><h3>BubbleBusBridge</h3><p>Control boards over HTTP.</p></article>
+      </div>
+    </section>
+
+    <section id="install" class="section alt">
+      <h2>Install</h2>
+      <div class="two">
+        <div>
+          <h3>PlatformIO</h3>
+          <pre class="code"><code>lib_deps =
+    https://github.com/mortoneer/GaryESP.git</code></pre>
+        </div>
+        <div>
+          <h3>Arduino IDE</h3>
+          <p>Install the folder as a library. Requires the ESP32 board package (Arduino-ESP32 2.x or 3.x).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final">
+      <h2>Say it with us.</h2>
+      <p>Meow.</p>
+      <a class="btn" href="https://github.com/mortoneer/GaryESP">Get GaryESP</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>MIT licensed. Gary the Snail and SpongeBob SquarePants belong to Nickelodeon/Paramount. This project is a fan-themed naming scheme and is not affiliated with or endorsed by them.</p>
+  </footer>
+</body>
+</html>

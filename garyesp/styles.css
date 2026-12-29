@@ -1,0 +1,87 @@
+:root {
+  --bg: #fffdf5;
+  --alt: #e8f6fb;
+  --ink: #17303b;
+  --muted: #4d6670;
+  --accent: #f26b8a;
+  --accent-dark: #c9446a;
+  --sea: #1a8fb5;
+  --card: #fff;
+  --border: #d5e6ec;
+  --codebg: #12262f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--sea); }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; background: #eef4f6; padding: .1em .35em; border-radius: 4px; }
+
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .75rem 1.5rem;
+  background: rgba(255,253,245,.92); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.nav nav { display: flex; gap: 1.25rem; align-items: center; }
+.nav nav a { color: var(--ink); text-decoration: none; font-size: .95rem; }
+.nav nav a:hover { color: var(--sea); }
+
+.btn {
+  display: inline-block; padding: .75rem 1.4rem; border-radius: 999px;
+  background: var(--accent); color: #fff !important; font-weight: 600; text-decoration: none;
+  border: 2px solid var(--accent);
+}
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn.ghost { background: transparent; color: var(--ink) !important; border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff !important; }
+.btn.small { padding: .35rem 1rem; font-size: .9rem; }
+
+.hero { max-width: 860px; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; text-align: center; }
+.eyebrow { text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; color: var(--sea); font-weight: 700; margin: 0; }
+.hero h1 { font-size: clamp(4rem, 14vw, 8rem); line-height: 1; margin: .1em 0; color: var(--accent); }
+.lead { font-size: 1.25rem; color: var(--muted); max-width: 640px; margin: 0 auto 1.75rem; }
+.cta { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+
+.code {
+  text-align: left; background: var(--codebg); color: #d7e6ec;
+  padding: 1.25rem 1.5rem; border-radius: 12px; overflow-x: auto; font-size: .88rem; line-height: 1.55;
+}
+.code code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.code .k { color: #7fd1ee; } .code .s { color: #f7c97b; } .code .m { color: #7d95a0; } .code .c { color: #f48fb1; }
+
+.section { padding: 4rem 1.5rem; }
+.section > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.section.alt { background: var(--alt); }
+.section h2 { font-size: 2rem; margin-top: 0; margin-bottom: 1.75rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.4rem; }
+.card h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.card p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; padding: .7rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--ink); color: #fff; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.tag { font-size: .7rem; background: var(--accent); color: #fff; padding: .1em .55em; border-radius: 999px; margin-left: .3em; font-weight: 600; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.two h3 { margin-top: 0; }
+
+.final { text-align: center; }
+.final p { font-size: 3rem; font-weight: 800; color: var(--accent); margin: 0 0 1.25rem; }
+
+footer { padding: 2rem 1.5rem; text-align: center; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
+footer p { max-width: 700px; margin: 0 auto; }
+
+@media (max-width: 600px) {
+  .nav nav a:not(.btn) { display: none; }
+}
