@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage Auto-Tracking: moving-head lights that follow performers on their own</title>
+<meta name="description" content="A camera finds each performer on stage and aims cheap DMX moving-head lights at them. Runs on a Mac or an NVIDIA PC and is operated from a browser. Try the interactive demos.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb547'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i> Stage Auto-Tracking</a>
+    <ul>
+      <li><a class="l" href="#how">How it works</a></li>
+      <li><a class="l" href="#follow">Following</a></li>
+      <li><a class="l" href="#calibrate">Calibration</a></li>
+      <li><a class="l" href="#show">Shows &amp; cues</a></li>
+      <li><a class="l" href="#map">Map</a></li>
+      <li><a class="l" href="#pi">Raspberry Pi</a></li>
+      <li><a class="l" href="#dmx">DMX</a></li>
+      <li><a class="l" href="#features">All features</a></li>
+      <li><a class="l" href="#start">Get started</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Automatic follow spots for small stages</div>
+    <h1>Lights that <span>find the performer</span> and stay on them.</h1>
+    <p class="lead">Point a phone or a Raspberry Pi camera at the stage. The tracker finds each person, works out where they stand on the floor, and aims cheap DMX moving-head lights at them. You run it from a web browser on a laptop or a tablet.</p>
+
+    <div class="stage-wrap" id="demo">
+      <canvas id="heroCanvas" aria-label="Interactive stage. Click a performer to send the lights to them."></canvas>
+      <div class="stage-bar">
+        <span class="tag sim">Live demo</span>
+        <button class="chip on" id="hl1" aria-pressed="true">Light 1</button>
+        <button class="chip c2 on" id="hl2" aria-pressed="true">Light 2</button>
+        <label class="sw" style="margin:0"><input type="checkbox" id="heroOverlay" checked> <span>Tracker's view</span></label>
+        <button class="btn" id="heroMotion">Pause people</button>
+        <span class="msg" id="heroMsg"></span>
+      </div>
+    </div>
+    <p class="hint">Click or tap a performer to send the lights to them. Click a light first to untick it and send only the other one. Press and drag to point a light at your finger; let go and it snaps to the nearest person. This is the same behavior as the Run page.</p>
+
+    <div class="stats">
+      <div><b>~40/s</b><span>light-control updates per second, while the browser plays smooth video</span></div>
+      <div><b>4 marks</b><span>of tape on the floor calibrate the camera</span></div>
+      <div><b>~15 spots</b><span>and 1 to 3 minutes calibrate each light, by itself</span></div>
+      <div><b>~1°</b><span>average aim error is the target for the light fit</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>From a camera frame to a pan and tilt value, six steps.</h2>
+      <p class="lead">Everything runs in one Python process on your computer. Click a step to see what it does and where the code is.</p>
+    </div>
+    <div class="pipe reveal" id="pipe" role="tablist"></div>
+    <div class="pipe-detail reveal" id="pipeDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="alt" id="follow">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Following people</div>
+      <h2>It keeps the right person, even when two people cross.</h2>
+      <p class="lead">Person trackers hand out ID numbers, and sometimes swap them when two people overlap. A swap sends your spot to the wrong performer. The identity guard watches each close encounter and fixes the swap once the people separate. It uses motion and body size, so performers in identical costumes are fine.</p>
+    </div>
+
+    <div class="demo side reveal">
+      <canvas class="cv" id="xCanvas" style="aspect-ratio: 16/10" aria-label="Two performers cross paths. The tracker swaps their ID numbers."></canvas>
+      <div class="ctl">
+        <h4>Try it</h4>
+        <p style="font-size:.93rem;color:var(--mute)">Two performers in identical costumes walk past each other. The tracker swaps their IDs as they cross. The spot follows ID <code>#3</code>.</p>
+        <label class="sw"><input type="checkbox" id="xGuard" checked><span>Identity guard<small>Compares each candidate's motion and height with what the followed person did before the crossing.</small></span></label>
+        <div class="row" style="margin:10px 0">
+          <button class="btn pri" id="xPlay">Pause</button>
+          <button class="btn" id="xRestart">Restart</button>
+        </div>
+        <h4>What the operator sees</h4>
+        <div class="readout" id="xRead"></div>
+        <p class="cap">Click a person at any time to follow them instead. This is the manual fix: tap the right person.</p>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:22px">
+      <div class="card reveal"><h3>Tap, drag, release</h3><p>Tap a person to send the ticked lights. Press and drag to aim at your finger. Release and the light snaps to the nearest person. Each moving light can follow its own person.</p></div>
+      <div class="card reveal"><h3>It remembers who vanished</h3><p>When the followed track disappears, the follower remembers where it was and adopts a new track that appears near that spot. If the person went behind a wall on the map, it keeps looking for 8 seconds instead of 3.</p></div>
+      <div class="card reveal"><h3>Smooth video, slower brain</h3><p>Video and detection run in separate threads. The browser draws every frame and the boxes itself, so playback stays smooth even when detection is slower than the video.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calibrate">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Calibration</div>
+      <h2>Tape on the floor for the camera. The lights calibrate themselves.</h2>
+      <p class="lead">Calibration is the part that makes aiming accurate, and it is mostly automatic. You mark the floor once. Then each light moves to about 15 spots, and the camera watches where the beam lands.</p>
+    </div>
+
+    <h3 class="reveal">1. Camera: place four marks</h3>
+    <div class="demo side reveal">
+      <canvas class="cv" id="mCanvas" style="aspect-ratio: 16/10" aria-label="A camera view of a stage floor with four tape marks."></canvas>
+      <div class="ctl">
+        <p style="font-size:.93rem;color:var(--mute)">This is the camera's view of the floor. Tap each tape mark, in the order shown. After four, a 1 meter grid is drawn flat on the floor. In the real app you type each mark's measured position, then tap it on the video.</p>
+        <label class="sw"><input type="checkbox" id="mShaky"><span>Tap carelessly<small>Adds a random miss of up to about 15 pixels to each tap. Watch the grid bend.</small></span></label>
+        <div class="row" style="margin:8px 0"><button class="btn" id="mReset">Start over</button></div>
+        <h4>Status</h4>
+        <div class="readout" id="mRead"></div>
+        <p class="cap">Hover the picture after calibration to read the floor position in meters under the pointer. Later, a bumped or drifting camera is corrected automatically by matching the scenery to the saved reference frame.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px" class="reveal">2. Lights: automatic calibration <span class="tag sim">Simulation</span></h3>
+    <div class="demo side reveal">
+      <canvas class="cv" id="aCanvas" style="aspect-ratio: 16/10" aria-label="Simulated automatic light calibration"></canvas>
+      <div class="ctl">
+        <p style="font-size:.93rem;color:var(--mute)">A hidden light hangs somewhere above the stage. The software does not know where. It aims the light, flashes the beam off and on, and finds the spot that lit up (magenta X). From the spots it solves the light's position and orientation.</p>
+        <h4>Spread</h4>
+        <div class="seg" id="aSpread"><button data-v="small">Small</button><button data-v="medium" class="on">Medium</button><button data-v="wide">Wide</button></div>
+        <div class="row" style="margin:12px 0"><button class="btn pri" id="aStart">Auto-calibrate</button></div>
+        <h4>Result</h4>
+        <div class="readout" id="aRead"></div>
+        <ul class="log" id="aLog"></ul>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card reveal"><h3>No tape measure for lights</h3><p>The light's position is solved from the spots, not measured. The fit is checked on 3 held-out spots, which are then added to the fit. The miss is reported.</p></div>
+      <div class="card reveal"><h3>Walls count too</h3><p>With the stage map and a 3D camera model, a beam spot on a wall becomes a calibration point, the same as one on the floor.</p></div>
+      <div class="card reveal"><h3>A fallback when the room is bright</h3><p>If the beam cannot be seen, you can aim the light yourself and tap where the beam lands (<em>Manual points</em>), then press Solve.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="show">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Shows, scenes and cues</div>
+      <h2>Tracking is one tool. A show needs rules.</h2>
+      <p class="lead">A zone is an area of the stage in meters. A scene says what each light does in and out of its zones. Cues put scenes in running order, with GO and BACK.</p>
+    </div>
+
+    <h3 class="reveal">Zones and what a light does outside them</h3>
+    <div class="demo side reveal">
+      <canvas class="cv" id="zCanvas" style="aspect-ratio: 16/10" aria-label="Stage with two zones, a moving light and a fixed light"></canvas>
+      <div class="ctl">
+        <p style="font-size:.93rem;color:var(--mute)">Drag the two performers. The moving light serves <b style="color:var(--amber)">Zone A</b> and follows <b>Performer 1</b>. The fixed light serves <b style="color:var(--cyan)">Zone B</b>.</p>
+        <h4>Moving light, when its person leaves Zone A</h4>
+        <div class="seg" id="zOutside"><button data-v="dark">Dark</button><button data-v="fade" class="on">Fade</button><button data-v="hold">Hold</button><button data-v="static">Static</button></div>
+        <h4>Fixed light switches on</h4>
+        <div class="seg" id="zTrigger"><button data-v="off">Never</button><button data-v="always">Always</button><button data-v="detect" class="on">Detect</button><button data-v="zone">Followed in zone</button><button data-v="uncovered">Backup</button></div>
+        <h4>What the rule means</h4>
+        <div class="readout" id="zRead"></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px" class="reveal">Cues: GO and BACK</h3>
+    <div class="demo reveal">
+      <canvas class="cv" id="cCanvas" style="aspect-ratio: 16/6" aria-label="Stage lit by the current cue"></canvas>
+      <div class="ctl" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px">
+        <div>
+          <h4>Running order</h4>
+          <ol id="cList" style="list-style:none;margin:0;padding:0"></ol>
+        </div>
+        <div>
+          <h4>Next up</h4>
+          <div id="cNext" style="font-size:1.35rem;font-weight:800;line-height:1.25;min-height:3.4em"></div>
+          <div class="row" style="margin-top:8px"><button class="btn" id="cBack">◀ BACK</button><button class="btn go" id="cGo">GO ▶</button></div>
+          <p class="cap">The Run page shows the next cue's "go when" reminder in big type, so the operator knows what to wait for. A look cue lights a scene. A select cue only asks the operator to pick the people.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card reveal"><h3>Per-light settings</h3><p>Zones, outside behavior (dark, fade, hold, static), fade time, snap or fade on re-entry, what to do when the person is lost, edge margin, level, a recorded position and look, pre-roll frames, and "no change".</p></div>
+      <div class="card reveal"><h3>Rehearsal built in</h3><p>A scene holds notes and rehearsal videos with bookmarks. Recorded video plays with frame stepping and speeds from 0.25x to 2x. Zones are saved in stage meters, so they survive a camera move.</p></div>
+      <div class="card reveal"><h3>Edit many lights at once</h3><p>Bulk edit chosen lights in a scene, with relative zone edits. On the Run page, set follow, hold or release for a whole group. Pick lights from the map or by box select.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Stage map</div>
+      <h2>A rough drawing of the room that makes tracking smarter.</h2>
+      <p class="lead">Draw the stage, walls and risers from above. Heights, walls and the camera's position then help the tracker. Every help is a switch, and each one falls back to old behavior when the map has no answer, so a rough map costs nothing.</p>
+    </div>
+    <div class="demo side reveal">
+      <canvas class="cv" id="mpCanvas" style="aspect-ratio: 16/10" aria-label="Overhead map with a riser, a wall, a camera and a draggable person"></canvas>
+      <div class="ctl">
+        <p style="font-size:.93rem;color:var(--mute)">Drag the person around. The camera sits at the bottom. The grey bar is a scenery flat (a wall), and the raised area is a 0.5 m riser.</p>
+        <label class="sw"><input type="checkbox" id="mpFov" checked><span>Camera field of view<small>Draws what the camera can see, cut short behind walls.</small></span></label>
+        <label class="sw"><input type="checkbox" id="mpAim" checked><span>Aim height<small>Aims at the floor height under the performer (0.5 m on the riser).</small></span></label>
+        <label class="sw"><input type="checkbox" id="mpImp" checked><span>Impossible positions<small>A person on a wall, or off the map, is marked red.</small></span></label>
+        <label class="sw"><input type="checkbox" id="mpWall" checked><span>Behind a wall<small>If the followed person vanishes beside an area the camera can't see, keep looking for 8 s instead of 3 s.</small></span></label>
+        <h4>What the map is doing</h4>
+        <div class="readout" id="mpRead"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pi">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Raspberry Pi 5 at the stage</div>
+      <h2>A small box that streams, records and keeps the lights safe.</h2>
+      <p class="lead">The Pi has a USB webcam and, optionally, a USB-DMX adapter. It stamps every frame with its capture time, remembers the last minute of video, and keeps the lights refreshed on its own. Numbers in these demos are simulated.</p>
+    </div>
+
+    <div class="grid3">
+      <div class="demo reveal">
+        <div class="ctl">
+          <h3>Heat banner</h3>
+          <p class="cap" style="margin-top:0">At 80 °C a Pi 5 slows itself down, so video and lights lag. The banner shows on every page.</p>
+          <div class="heat-banner" id="heatBanner">Pi temperature OK</div>
+          <label class="rng">Pi temperature: <b id="heatVal">55</b> °C
+            <input type="range" id="heat" min="40" max="90" value="55"></label>
+          <p class="cap">Orange at 75 °C, flashing red at 80 °C. It clears 3 °C below the threshold, so it doesn't flicker.</p>
+        </div>
+      </div>
+
+      <div class="demo reveal">
+        <div class="ctl">
+          <h3>Light failsafe</h3>
+          <p class="cap" style="margin-top:0">If the tracker stops for more than N seconds, the Pi decides what the lights do.</p>
+          <div class="seg" id="fsMode"><button data-v="hold" class="on">Hold</button><button data-v="preset">Dimmers off</button><button data-v="blackout">Blackout</button></div>
+          <div class="bars" id="fsBars"></div>
+          <div class="row"><button class="btn stop" id="fsToggle">Stop the tracker</button><span class="cap" id="fsState" style="margin:0"></span></div>
+          <label class="rng">Wait before failsafe: <b id="fsAfterV">2</b> s <input type="range" id="fsAfter" min="1" max="8" step="0.5" value="2"></label>
+          <label class="rng">Fade time: <b id="fsFadeV">2</b> s <input type="range" id="fsFade" min="0" max="6" step="0.5" value="2"></label>
+        </div>
+      </div>
+
+      <div class="demo reveal">
+        <div class="ctl">
+          <h3>Signed DMX</h3>
+          <p class="cap" style="margin-top:0">Art-Net has no login. The tracker signs each packet with a secret paired over SSH, and the Pi drops the rest.</p>
+          <div class="seg" id="sgSender"><button data-v="tracker" class="on">Tracker</button><button data-v="stranger">Other laptop</button><button data-v="replay">Replay</button></div>
+          <div class="row" style="margin:12px 0"><button class="btn pri" id="sgSend">Send a packet</button><button class="btn" id="sgPair">Pair again</button></div>
+          <ul class="log" id="sgLog"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:22px">
+      <div class="card reveal"><h3>Delay you can read</h3><p>Each frame carries the Pi's capture time. The tracker syncs clocks (accurate to about half the round trip, a few milliseconds on a good network) and shows the delay from capture to this computer, and until people are found.</p></div>
+      <div class="card reveal"><h3>Rehearsal recorder</h3><p>The Pi remembers the last minute of video. Press <em>Save clip</em> to keep the last N seconds, then copy it to the computer to replay as "Recorded video" or to test tracking changes.</p></div>
+      <div class="card reveal"><h3>Finds itself, joins any Wi-Fi</h3><p>One tool finds the Pi by name, by scanning the network, or by its hardware address. Add venue Wi-Fi networks with priorities before you travel. The Pi page does restart, shut down and Wi-Fi from the browser.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dmx">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Lights &amp; DMX</div>
+      <h2>One universe, 512 channels, refreshed continuously.</h2>
+      <p class="lead">This is the rig from the Main Street Theater location: two 11-channel moving heads, nine dimmer-only lights on a bar, and one RGBW light. Hover a cell to see its channel. The pan and tilt channels move as the tracker follows people.</p>
+    </div>
+    <div class="demo reveal">
+      <div id="dmxGrid" role="img" aria-label="Live view of 512 DMX channels"></div>
+      <div class="ctl">
+        <div class="legend" id="dmxLegend"></div>
+        <div class="readout" id="dmxRead" style="margin-top:12px">Hover a channel.</div>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card reveal"><h3>Five outputs</h3><p>Simulation (no hardware), Enttec Open DMX through a small sudo bridge (recommended on macOS), the macOS serial driver, Art-Net for network nodes, or Open DMX on the Pi.</p></div>
+      <div class="card reveal"><h3>Find what each channel does</h3><p>The channel scan blacks out every other light, ramps one channel while the fixed camera watches, and saves what lit up: a color picture, an outline, a fitted shape, the onset value and the color.</p></div>
+      <div class="card reveal"><h3>Preview without lights</h3><p>Beam preview draws the saved footprints over live video, a still, or an uploaded picture, driven by sliders or the live DMX values, so you can plan a look away from the venue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="features">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Everything it does</div>
+      <h2>The full feature list, with the details.</h2>
+      <p class="lead">Open any item. Everything here is taken from the project's code and docs.</p>
+    </div>
+    <div class="tabs" id="featTabs" role="tablist"></div>
+    <div class="feat-grid" id="featGrid"></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Get started</div>
+      <h2>What you need, and the order to do it in.</h2>
+    </div>
+    <div class="gear reveal" style="margin-bottom:28px">
+      <div class="card"><h3>Computer</h3><p>A Mac, or a PC with an NVIDIA GPU (<code>--device cuda</code>). Python 3 and the project's virtual environment. On a Mac, <code>brew install libusb</code> for the DMX bridge.</p></div>
+      <div class="card"><h3>Camera</h3><p>An Android phone running IP Webcam at 1920x1080 on the main camera, or a Raspberry Pi 5 with a USB webcam. A video file also works, for rehearsal.</p></div>
+      <div class="card"><h3>Lights and cable</h3><p>DMX moving heads (the project is set up for cheap 60 W heads in 11-channel mode), and an Enttec Open DMX adapter on the Mac or on the Pi.</p></div>
+      <div class="card"><h3>Network and tape</h3><p>A private 5 GHz router for the show, not guest Wi-Fi. Bright spike tape, about 10 to 15 cm X's, and a tape measure.</p></div>
+    </div>
+    <ol class="steps reveal">
+      <li><b>Start it</b><span><code>.venv/bin/python server.py</code>, then open <code>http://localhost:8000</code>. Create the login on the computer itself.</span></li>
+      <li><b>Connect the video</b><span>Setup → Camera: phone over HTTP or RTSP, the Pi, or a recorded file.</span></li>
+      <li><b>Connect the lights</b><span>Setup → Light Connection. Pick the output, press Apply, check the 512-channel monitor.</span></li>
+      <li><b>Describe each light</b><span>Test the light, find its dimmer and shutter values with the faders, and save them as profile defaults.</span></li>
+      <li><b>Calibrate</b><span>Place four floor marks, then press Auto-calibrate on each light.</span></li>
+      <li><b>Run the show</b><span>Tick lights, tap people, and press GO on the cues.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt" id="status">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Where it stands</div>
+      <h2>An honest status.</h2>
+      <p class="lead">This is a working personal project, not a packaged product. It started on 20 December 2026 and has 36 commits so far.</p>
+    </div>
+    <div class="status-cols reveal">
+      <div class="card"><h3>Built and in the repo</h3>
+        <ul><li>Detection, tracking, identity guard, stage mapping</li><li>Automatic camera and light calibration</li><li>Zones, scenes, cues, locations</li><li>Stage map and its tracking helps</li><li>Pi camera, recorder, DMX node, signed DMX</li><li>14 test files that need no hardware</li></ul></div>
+      <div class="card"><h3>Planned, not built</h3>
+        <ul><li>An ESP32 Art-Net to DMX node (<code>firmware/</code>)</li><li>Gesture programming: set brightness and color from on-stage gestures. This needs a pose model, which the project doesn't have yet.</li><li>Following "anyone" in a scene. The setting is stored, but only "tapped" is acted on.</li></ul></div>
+      <div class="card"><h3>Know before you use it</h3>
+        <ul><li>The web interface uses plain HTTP, so use a private network.</li><li>Video is not recorded unless you save a Pi clip. The AI-review zip is made only when you press the button.</li><li>Changing location restarts the server.</li><li>Restarting the server briefly stops tracking and DMX.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--text)">Stage Auto-Tracking</b><br>Follow performers with a camera, aim DMX moving heads at them.</div>
+    <div>Demos on this page are simulations that run in your browser. They use the same ideas as the app, not its code.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/features.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/follow.js"></script>
+<script src="js/calib.js"></script>
+<script src="js/show.js"></script>
+<script src="js/map.js"></script>
+<script src="js/pi.js"></script>
+<script src="js/dmx.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
