@@ -52,6 +52,34 @@
             font-size: 1.1rem;
         }
 
+        .products {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0 0;
+            text-align: left;
+        }
+
+        .products li {
+            border-top: 1px solid var(--border-color);
+            padding: 0.9rem 0;
+        }
+
+        .products a {
+            color: var(--text-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .products a:hover {
+            text-decoration: underline;
+        }
+
+        .products span {
+            display: block;
+            color: var(--muted-text);
+            font-size: 0.95rem;
+        }
+
         .status {
             color: var(--muted-text);
             font-size: 0.95rem;
@@ -65,6 +93,12 @@
     <div class="container">
         <h1>Mortoneer</h1>
         <p>Mortoneer LLC provides custom software engineering, cloud architecture, and automation solutions. We have proudly partnered with local businesses and e-commerce brands to modernize their digital infrastructure.</p>
+        <h2 style="font-size:1.1rem;font-weight:600;margin:2rem 0 0">Our products</h2>
+        <ul class="products">
+            <li><a href="/sign-ups/">Audition Sign-Ups</a><span>Auditions, casting and attendance for community theatre.</span></li>
+            <li><a href="/followspot/">Stage Auto-Tracking</a><span>Moving-head lights that follow performers on their own.</span></li>
+            <li><a href="/garyesp/">GaryESP</a><span>An Arduino and PlatformIO library for ESP32.</span></li>
+        </ul>
         <p class="status"><em>Please note: We are not accepting new clients or inquiries at this time.</em></p>
     </div>
 </body>
