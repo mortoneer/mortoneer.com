@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ</title>
+  <meta name="description" content="Answers about audition sign-ups: accounts, families, virtual auditions, email limits, casting, hosting and costs.">
+  <meta property="og:title" content="FAQ">
+  <meta property="og:description" content="Answers about audition sign-ups: accounts, families, virtual auditions, email limits, casting, hosting and costs.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎭</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">🎭</span>Audition Sign-Ups</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="main" id="nav">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="trust.html">Privacy and safety</a>
+      <a href="faq.html" aria-current="page">FAQ</a>
+      <a class="btn" style="color:#fff;padding:8px 16px" href="contact.html">Get in touch</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h1>Common questions</h1>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h3>Performers and parents</h3>
+    <details><summary>Do performers need to create an account or password?</summary><p>No. They enter an email address and click the link we send. The browser stays signed in for every show until they sign out or the link expires after 30 days.</p></details>
+    <details><summary>Can a parent sign up more than one child?</summary><p>Yes. One email address can hold any number of performers, each with their own slot and form. The page lists them all.</p></details>
+    <details><summary>What if the email takes a few minutes?</summary><p>The email automation runs every minute, so a link usually arrives within a minute or two. The chosen slot is held in the meantime, so nobody can take it.</p></details>
+    <details><summary>Can someone fill out the form before signing in?</summary><p>Yes. The form is saved as a draft and a link is emailed. After clicking it, the person confirms "Add this form to your profile?" and only then is it attached.</p></details>
+    <details><summary>Can they still change things later?</summary><p>Until the last audition slot ends, performers can change slots, cancel and edit forms. Virtual submissions can be changed until their deadline.</p></details>
+    <details><summary>We have a performer who can't come in person.</summary><p>Turn on virtual submissions. They paste a video link or upload to the show's drop folder, with their code in the file name.</p></details>
+
+    <h3 style="margin-top:2em">Staff and directors</h3>
+    <details><summary>Who can see performers' details?</summary><p>Super admins and the editors named on that show. The public sees masked names only.</p></details>
+    <details><summary>Can two people edit a show at once?</summary><p>Yes, with a safeguard. If someone else saves first, your save is blocked until you reload, so you never overwrite their change.</p></details>
+    <details><summary>Can we remove a time slot that already has people in it?</summary><p>No. The site and the database both refuse. The save lists the people to move first.</p></details>
+    <details><summary>Can we edit the automatic emails?</summary><p>Yes. Super admins edit every automated email, with a live preview and a list of available placeholders.</p></details>
+    <details><summary>Does the site email performers about casting?</summary><p>Only when a person presses Send. Callback, offer, thank-you and not-cast emails are drafted for review first. Nothing is sent automatically.</p></details>
+    <details><summary>How do we record replies to offers?</summary><p>In the app, or with the Gmail add-on on the reply message. Each response records who set it and when.</p></details>
+
+    <h3 style="margin-top:2em">Setup and cost</h3>
+    <details><summary>What does it run on?</summary><p>Firebase Hosting and Firestore for the site and database, a Google Apps Script for email and calendars, and a small Cloudflare Worker for sign-in. There are no Cloud Functions, so it runs on Firebase's free Spark plan.</p></details>
+    <details><summary>Are there email limits?</summary><p>Emails go from your Google Workspace account, which allows about 1,500 recipients a day. Sign-in link emails are capped so that confirmations and staff notices are never starved.</p></details>
+    <details><summary>Can it sit inside our existing website?</summary><p>Yes. Two embed pages work in Google Sites, and any site can link to the show page. After auditions close, the public page forwards visitors to the address you choose.</p></details>
+    <details><summary>Can we bring in past performers?</summary><p>Yes. A super admin can import every past sign-up. Accounts and performer records are created and nobody is emailed. It is safe to run again.</p></details>
+    <details><summary>How are updates released safely?</summary><p>Each change goes to a separate test environment first, with its own database and mail that never reaches real people. See <a href="trust.html">Privacy and safety</a>.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Still have a question?</h2>
+    <p>We're happy to talk through your situation.</p>
+    <div class="actions"><a class="btn" href="contact.html">Get in touch</a></div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div style="max-width:320px">
+        <a class="brand" href="index.html" style="color:#fff;margin-bottom:10px"><span class="mark">🎭</span>Audition Sign-Ups</a>
+        <p style="color:var(--t300)">Auditions, forms, videos, casting and rehearsal attendance for community theatre. One site, with no servers of your own to run.</p>
+      </div>
+      <div><h4>Product</h4><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="trust.html">Privacy and safety</a><a href="faq.html">FAQ</a></div>
+      <div><h4>For</h4><a href="features.html#performers">Performers and parents</a><a href="features.html#staff">Directors and staff</a><a href="features.html#casting">Casting teams</a><a href="contact.html">Get in touch</a></div>
+    </div>
+    <div class="fine">Built for MSTC and its audition seasons. Screens shown are illustrations with sample names.</div>
+  </div>
+</footer>
+</body>
+</html>

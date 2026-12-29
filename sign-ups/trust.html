@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy and safety</title>
+  <meta name="description" content="How Audition Sign-Ups protects performers' names, emails and forms, with access rules enforced in the database and a test environment for every change.">
+  <meta property="og:title" content="Privacy and safety">
+  <meta property="og:description" content="How Audition Sign-Ups protects performers' names, emails and forms, with access rules enforced in the database and a test environment for every change.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎭</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">🎭</span>Audition Sign-Ups</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="main" id="nav">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="trust.html" aria-current="page">Privacy and safety</a>
+      <a href="faq.html">FAQ</a>
+      <a class="btn" style="color:#fff;padding:8px 16px" href="contact.html">Get in touch</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Privacy and safety</p>
+    <h1>Performers trust you with their details. Here is how we protect them.</h1>
+    <p class="lead">Many performers are children. The product is built so the safe behavior is the default one.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cards" style="margin-top:0">
+      <div class="card"><div class="ico">🎭</div><h3>Masked names in public</h3><p>The public schedule shows three letters of a first name and a last initial. Full names are visible only to the signed-in account that owns them, and to staff.</p></div>
+      <div class="card"><div class="ico">✉️</div><h3>Email must be proven</h3><p>The rules accept a sign-up only through an account created by the email automation. A person can't sign up under an inbox they don't control.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>Rules live in the database</h3><p>Access is enforced by Firestore security rules, not just hidden buttons. A tampered browser can't read other people's records, and the rules have a dedicated test suite.</p></div>
+      <div class="card"><div class="ico">⏳</div><h3>Links expire</h3><p>Sign-in links last 30 days. A performer can end every older link at once. Performer access to a show closes when its auditions end.</p></div>
+      <div class="card"><div class="ico">🧾</div><h3>Unverified is labeled</h3><p>A held slot or an unfinished form from someone who hasn't clicked their link is marked Unverified on the roster. Nothing from an unconfirmed address is merged silently.</p></div>
+      <div class="card"><div class="ico">🗑️</div><h3>Staff can erase</h3><p>Drafts and holds can be deleted from the roster, and super admins can erase a person by email address.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Casting safeguards</p>
+      <h2>People decide. The software prevents mistakes.</h2>
+      <ul class="ticks">
+        <li>A role never has two live offers. The database refuses the second.</li>
+        <li>No automatic offers, expirations or next-candidate moves. A person presses every button.</li>
+        <li>Every response records who set it, when, and by which route.</li>
+        <li>Declined and withdrawn offers can't be edited back to life or deleted.</li>
+        <li>Only super admins and a show's own editors can see casting data.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Staff access is narrow</h3>
+      <ul class="ticks">
+        <li>Editors see only the shows they are named on.</li>
+        <li>Folder IDs and the list of unmatched files are visible to staff only.</li>
+        <li>The Gmail add-on reads only the single message you open.</li>
+        <li>Email templates can't be turned into phishing by a performer's typed name or note.</li>
+        <li>Video links are shown only if they are <code>https</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Safe changes</p>
+      <h2>Every update is tried on a stage with no audience</h2>
+      <p>A complete second environment, called gamma, has its own database, sign-in, hosting and email control panel. New versions are tested there first and only then released to the real site.</p>
+      <ul class="ticks">
+        <li>Gamma never emails real people. Mail is logged or redirected to a test address.</li>
+        <li>Real performer data is never copied into it.</li>
+        <li>Builds are stamped with their environment. A test build refuses to run against the real database, and a real build refuses to push to the test one.</li>
+        <li>Rules, unit and automation tests run before each release.</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="bar">Environment checks<small>Run on every build</small></div>
+      <div class="body">
+        <div class="row"><span>Gamma build points at the real database</span><span class="tag bad">Refused</span></div>
+        <div class="row"><span>Gamma build tries to send real email</span><span class="tag bad">Refused</span></div>
+        <div class="row"><span>Real build pushed to the test script</span><span class="tag bad">Refused</span></div>
+        <div class="row"><span>Rules and unit tests pass</span><span class="tag ok">Release</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap narrow">
+    <h2>Limits we're upfront about</h2>
+    <p>No design is perfect, and we'd rather you hear it from us.</p>
+    <ul class="ticks">
+      <li>Anyone can ask the site to email a sign-in link to any address, limited to one per address every 10 minutes. The email says to ignore it if unrequested.</li>
+      <li>Anyone who holds an unexpired link can sign in as that account. Emails tell people not to forward them. On a shared computer, sign out.</li>
+      <li>A hold or draft can be created for an address that hasn't been proven yet, so staff watch the Unverified counts.</li>
+      <li>A private Drive file must be shared with the automation account, or set to "anyone with the link can view", before it can be copied. The page tells performers this.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Questions about safety or data?</h2>
+    <p>Ask us anything about how your performers' information is handled.</p>
+    <div class="actions"><a class="btn" href="contact.html">Get in touch</a><a class="btn ghost" href="faq.html">Read the FAQ</a></div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div style="max-width:320px">
+        <a class="brand" href="index.html" style="color:#fff;margin-bottom:10px"><span class="mark">🎭</span>Audition Sign-Ups</a>
+        <p style="color:var(--t300)">Auditions, forms, videos, casting and rehearsal attendance for community theatre. One site, with no servers of your own to run.</p>
+      </div>
+      <div><h4>Product</h4><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="trust.html">Privacy and safety</a><a href="faq.html">FAQ</a></div>
+      <div><h4>For</h4><a href="features.html#performers">Performers and parents</a><a href="features.html#staff">Directors and staff</a><a href="features.html#casting">Casting teams</a><a href="contact.html">Get in touch</a></div>
+    </div>
+    <div class="fine">Built for MSTC and its audition seasons. Screens shown are illustrations with sample names.</div>
+  </div>
+</footer>
+</body>
+</html>
