@@ -39,7 +39,7 @@
   }
   function box(p) {
     const s = toScreen(p.u, p.d);
-    const H = 150 * s, W = 46 * s;
+    const H = 150 * s.s, W = 46 * s.s;
     return { x: s.x - W / 2, y: s.y - H, w: W, h: H, s: s };
   }
 
