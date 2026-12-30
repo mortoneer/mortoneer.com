@@ -110,7 +110,7 @@
     let spread = 'medium';
     S.seg(S.$('#aSpread'), function (v) { spread = v; });
 
-    // beam model (same idea as calibration.py): azimuth = pan + a0, angle from straight down = tilt + t0
+    // beam model (same idea as the real calibration): azimuth = pan + a0, angle from straight down = tilt + t0
     function hit(m, P, T) {
       const a = (P + m.a0) * R, th = (T + m.t0) * R, c = Math.cos(th);
       if (c < .05) return [m.x + 1e3 * Math.cos(a), m.y + 1e3 * Math.sin(a)];

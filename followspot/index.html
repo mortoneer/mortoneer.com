@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stage Auto-Tracking: moving-head lights that follow performers on their own</title>
-<meta name="description" content="A camera finds each performer on stage and aims cheap DMX moving-head lights at them. Runs on a Mac or an NVIDIA PC and is operated from a browser. Try the interactive demos.">
+<meta name="description" content="A camera finds each performer on stage and aims DMX moving heads at them, from budget fixtures to professional spots. Runs on a Mac or an NVIDIA PC and is operated from a browser. Try the interactive demos.">
 <meta name="theme-color" content="#07080c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb547'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
@@ -31,9 +31,9 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">Automatic follow spots for small stages</div>
+    <div class="eyebrow">Camera-driven follow spots for any DMX rig</div>
     <h1>Lights that <span>find the performer</span> and stay on them.</h1>
-    <p class="lead">Point a phone or a Raspberry Pi camera at the stage. The tracker finds each person, works out where they stand on the floor, and aims cheap DMX moving-head lights at them. You run it from a web browser on a laptop or a tablet.</p>
+    <p class="lead">Point a phone or a Raspberry Pi camera at the stage. The tracker finds each person, works out where they stand on the floor, and aims your DMX moving heads at them. It works with any fixture you can describe in a profile, and you run it from a web browser on a laptop or a tablet.</p>
 
     <div class="stage-wrap" id="demo">
       <canvas id="heroCanvas" aria-label="Interactive stage. Click a performer to send the lights to them."></canvas>
@@ -267,7 +267,7 @@
     <div class="head reveal">
       <div class="eyebrow">Lights &amp; DMX</div>
       <h2>One universe, 512 channels, refreshed continuously.</h2>
-      <p class="lead">This is the rig from the Main Street Theater location: two 11-channel moving heads, nine dimmer-only lights on a bar, and one RGBW light. Hover a cell to see its channel. The pan and tilt channels move as the tracker follows people.</p>
+      <p class="lead">This is one real rig from the project: two 11-channel moving heads with 16-bit pan and tilt, nine dimmer-only lights on a bar, and one RGBW light. Hover a cell to see its channel. The pan and tilt channels move as the tracker follows people.</p>
     </div>
     <div class="demo reveal">
       <div id="dmxGrid" role="img" aria-label="Live view of 512 DMX channels"></div>
@@ -277,7 +277,7 @@
       </div>
     </div>
     <div class="grid3" style="margin-top:22px">
-      <div class="card reveal"><h3>Five outputs</h3><p>Simulation (no hardware), Enttec Open DMX through a small sudo bridge (recommended on macOS), the macOS serial driver, Art-Net for network nodes, or Open DMX on the Pi.</p></div>
+      <div class="card reveal"><h3>Fits into your rig</h3><p>Art-Net to any professional node, on the universe you choose. Or Enttec Open DMX on the Mac or on the Pi, the macOS serial driver, or simulation with no hardware. 16-bit pan and tilt use the fine channels for smooth, precise moves.</p></div>
       <div class="card reveal"><h3>Find what each channel does</h3><p>The channel scan blacks out every other light, ramps one channel while the fixed camera watches, and saves what lit up: a color picture, an outline, a fitted shape, the onset value and the color.</p></div>
       <div class="card reveal"><h3>Preview without lights</h3><p>Beam preview draws the saved footprints over live video, a still, or an uploaded picture, driven by sliders or the live DMX values, so you can plan a look away from the venue.</p></div>
     </div>
@@ -305,11 +305,11 @@
     <div class="gear reveal" style="margin-bottom:28px">
       <div class="card"><h3>Computer</h3><p>A Mac, or a PC with an NVIDIA GPU (<code>--device cuda</code>). Python 3 and the project's virtual environment. On a Mac, <code>brew install libusb</code> for the DMX bridge.</p></div>
       <div class="card"><h3>Camera</h3><p>An Android phone running IP Webcam at 1920x1080 on the main camera, or a Raspberry Pi 5 with a USB webcam. A video file also works, for rehearsal.</p></div>
-      <div class="card"><h3>Lights and cable</h3><p>DMX moving heads (the project is set up for cheap 60 W heads in 11-channel mode), and an Enttec Open DMX adapter on the Mac or on the Pi.</p></div>
+      <div class="card"><h3>Lights and DMX</h3><p>Any DMX moving head, with 8-bit or 16-bit pan and tilt. Profiles ship for the Elation Design Spot 250 Pro (14 and 16 channel) and for generic 9 and 11 channel heads. Output goes to an Art-Net node on your network, or to an Enttec Open DMX adapter on the Mac or on the Pi.</p></div>
       <div class="card"><h3>Network and tape</h3><p>A private 5 GHz router for the show, not guest Wi-Fi. Bright spike tape, about 10 to 15 cm X's, and a tape measure.</p></div>
     </div>
     <ol class="steps reveal">
-      <li><b>Start it</b><span><code>.venv/bin/python server.py</code>, then open <code>http://localhost:8000</code>. Create the login on the computer itself.</span></li>
+      <li><b>Start it</b><span>Start the tracker program on the computer, then open <code>http://localhost:8000</code>. Create the login on the computer itself.</span></li>
       <li><b>Connect the video</b><span>Setup → Camera: phone over HTTP or RTSP, the Pi, or a recorded file.</span></li>
       <li><b>Connect the lights</b><span>Setup → Light Connection. Pick the output, press Apply, check the 512-channel monitor.</span></li>
       <li><b>Describe each light</b><span>Test the light, find its dimmer and shutter values with the faders, and save them as profile defaults.</span></li>
@@ -324,13 +324,13 @@
     <div class="head reveal">
       <div class="eyebrow">Where it stands</div>
       <h2>An honest status.</h2>
-      <p class="lead">This is a working personal project, not a packaged product. It started on 20 December 2026 and has 36 commits so far.</p>
+      <p class="lead">The software is in active development. Work started on 20 December 2026. It is not a packaged installer yet, so setup is done from a terminal.</p>
     </div>
     <div class="status-cols reveal">
       <div class="card"><h3>Built and in the repo</h3>
         <ul><li>Detection, tracking, identity guard, stage mapping</li><li>Automatic camera and light calibration</li><li>Zones, scenes, cues, locations</li><li>Stage map and its tracking helps</li><li>Pi camera, recorder, DMX node, signed DMX</li><li>14 test files that need no hardware</li></ul></div>
       <div class="card"><h3>Planned, not built</h3>
-        <ul><li>An ESP32 Art-Net to DMX node (<code>firmware/</code>)</li><li>Gesture programming: set brightness and color from on-stage gestures. This needs a pose model, which the project doesn't have yet.</li><li>Following "anyone" in a scene. The setting is stored, but only "tapped" is acted on.</li></ul></div>
+        <ul><li>Gesture programming: set brightness and color from on-stage gestures. This needs a pose model, which the project doesn't have yet.</li></ul></div>
       <div class="card"><h3>Know before you use it</h3>
         <ul><li>The web interface uses plain HTTP, so use a private network.</li><li>Video is not recorded unless you save a Pi clip. The AI-review zip is made only when you press the button.</li><li>Changing location restarts the server.</li><li>Restarting the server briefly stops tracking and DMX.</li></ul></div>
     </div>
